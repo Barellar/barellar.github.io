@@ -1,20 +1,21 @@
-# Daniel Emenike — Portfolio
+# Barella — Application Security / DevSecOps Portfolio
 
-Application Security / DevSecOps portfolio for GitHub Pages.
-
-## Deploy
-
-This repository is named `barella.github.io`, so GitHub Pages can publish it at:
-
-`https://barella.github.io`
-
-Go to **Settings → Pages → Build and deployment → Deploy from a branch → main → /(root)**.
+A responsive static portfolio inspired by the structure and technical case-study presentation of the supplied reference site. Built with plain HTML, CSS and JavaScript; no build process is required.
 
 ## Before publishing
+- Replace `YOUR_EMAIL@example.com` with your professional email.
+- Replace `YOUR_LINKEDIN` with your LinkedIn profile slug.
+- Review the experience dates and wording for accuracy.
+- Replace GitHub profile links with direct repository links as projects become public.
+- Add only verified project outcomes and metrics. The diagrams are explicitly illustrative.
 
-Replace these placeholders in `index.html`:
+## Publish with GitHub Pages
+1. Create a repository named `barella.github.io` under your GitHub account.
+2. Upload `index.html`, `styles.css`, `script.js` and this README to the repository root.
+3. Open repository **Settings → Pages** and select deployment from the `main` branch and `/ (root)`.
+4. Visit `https://barella.github.io` after GitHub Pages finishes publishing.
 
-- `YOUR_EMAIL@example.com`
-- `https://www.linkedin.com/in/YOUR-LINKEDIN/`
-
-Replace project links with the repositories you want to feature.
+## Files
+- `index.html` — portfolio content
+- `styles.css` — layout and responsive styling
+- `script.js` — mobile navigation and reveal animations
