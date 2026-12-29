@@ -16,3 +16,5 @@ python3 -m http.server 8080
 ```
 
 GitHub Pages publishes the `main` branch. The page sets a Content-Security-Policy that blocks inline scripts and styles, so keep both in their own files.
+
+When you change `styles.css` or `script.js`, raise the `?v=` number on its link in `index.html` so returning visitors do not get a stale cached copy.
