@@ -217,6 +217,29 @@ pre ins { color: var(--line); }
 footer.band { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* Poster lettering: headings and labels in block capitals, reading text left alone */
+h1, h2, h3, .topbar .name, .stats strong, .proof strong {
+  font-family: Anton, Impact, "Arial Narrow", sans-serif;
+  font-weight: 400; letter-spacing: .01em; text-transform: uppercase;
+}
+h2 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.12; }
+h3, .job h3 { font-size: 1.5rem; line-height: 1.25; }
+.hero h1 { font-size: clamp(3.3rem, 7.4vw, 6.2rem); line-height: 1.08; letter-spacing: .005em; }
+.article-head h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: 1.1; }
+.article h2 { font-size: 2rem; }
+.topbar .name { font-size: 1.4rem; letter-spacing: .02em; }
+.topbar nav, .button, .menu, .who, .cycle li strong, .cycle li a, .demo legend, .demo label, .pipe > p, .pipe strong, .tools dt, footer {
+  text-transform: uppercase; letter-spacing: .03em;
+}
+.topbar nav, .button, .menu, .demo label { font-size: .95rem; font-weight: 700; }
+.cycle li strong { font-size: .9rem; }
+.cycle h3 { font-size: 2rem; margin-bottom: 4px; }
+.stats strong { font-size: clamp(2.3rem, 4vw, 3.4rem); line-height: 1.2; }
+.proof strong { font-size: 1.75rem; line-height: 1.25; }
+.proof .as-is { text-transform: none; }
+.years h3 { font-size: 2.8rem; }
+.demo h3 { font-size: 1.7rem; }
+
 @media (max-width: 860px) {
   .hero, .split, .job, .three, .years { grid-template-columns: minmax(0, 1fr); }
   .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -250,10 +273,10 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (max-width: 430px) {
-  .proof strong { font-size: 1.2rem; }
+  .proof strong { font-size: 1.4rem; }
   .stats { gap: 12px; justify-content: space-between; }
   .stats li { font-size: .95rem; }
-  .stats strong { font-size: 1.5rem; }
+  .stats strong { font-size: 1.9rem; }
   .proof { gap: 20px 16px; }
 }
 
@@ -265,4 +288,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .contact .big { color: #000; }
   .band { padding: 16px 0; }
   .job, .years li { break-inside: avoid; }
+}
+
+@media (max-width: 430px) {
+  .who { font-size: .8rem; letter-spacing: 0; }
+  .who strong { font-size: 1.1rem; }
 }
