@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Signed in is not the same as allowed | Daniel Emenike</title>
+  <meta name="description" content="How broken object level authorization works, shown on a small API you can run: the flaw, the request, the fix and the regression tests.">
+  <link rel="canonical" href="https://barellar.github.io/writeups/object-authorization.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://barellar.github.io/writeups/object-authorization.html">
+  <meta property="og:title" content="Signed in is not the same as allowed">
+  <meta property="og:description" content="Broken object level authorization, shown on a small API you can run.">
+  <meta property="og:image" content="https://barellar.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1537c8">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <script src="../script.js?v=4" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar band">
+  <a class="name" href="../">Daniel Emenike</a>
+  <button class="menu" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="../#writeups">Write-up</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#practice">Practice</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#research">Research</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="article-head band">
+    <h1>Signed in is not the same as allowed</h1>
+    <p>Broken object level authorization is first on the OWASP API Security Top 10 (2023). Here is the whole flaw in one small API: how to find it, fix it and keep it fixed.</p>
+  </div>
+
+  <article class="article">
+    <h2>The target</h2>
+    <p>The lab is a small accounts API I can attack safely. It runs on localhost, uses only Python's standard library, and all its customers are made up. Amara owns account 1001. Tunde owns account 1002.</p>
+    <p>A customer signs in, gets a token, and asks for an account by its number.</p>
+
+    <h2>The request that exposes it</h2>
+    <p>I send Amara's token, but change the account number from 1001 to 1002:</p>
+<pre tabindex="0"><code>curl -i -H 'Authorization: Bearer amara-token' \
+  http://127.0.0.1:8000/accounts/1002
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{"id": 1002, "owner": "tunde", "balance": 2340000}</code></pre>
+    <p>That is Tunde's balance. Amara needed no special tool and no stolen password, only a different number. Account numbers here are sequential, so a short loop could collect every customer's record.</p>
+
+    <h2>Why it happens</h2>
+<pre tabindex="0"><code>def find_account_vulnerable(account_id, user):
+    # The caller is known, but nobody asks whether the account is theirs.
+    return ACCOUNTS.get(account_id)</code></pre>
+    <p>The API does check the token, so a request without one is refused. That answers "who is this?" It never asks "is this theirs?"</p>
+    <p>The flaw is easy to miss because every normal test passes. The app only ever shows customers their own account numbers, so nobody sees the problem until someone edits the request.</p>
+
+    <h2>The fix</h2>
+<pre tabindex="0"><code>def find_account_fixed(account_id, user):
+    account = ACCOUNTS.get(account_id)
+    if account is None or account["owner"] != user:
+        return None
+    return account</code></pre>
+    <p>The same request now gets nothing:</p>
+<pre tabindex="0"><code>HTTP/1.0 404 Not Found
+Content-Type: application/json
+
+{"error": "not found"}</code></pre>
+    <ul>
+      <li><strong>The check sits with the data lookup.</strong> Any endpoint that uses this function gets the check too. In a real application, put the owner in the database query itself.</li>
+      <li><strong>The owner comes from the verified token,</strong> never from a value the client can edit.</li>
+      <li><strong>The answer is 404, not 403.</strong> Someone else's account looks the same as one that doesn't exist, so the response doesn't confirm which numbers are real.</li>
+    </ul>
+    <p>Random identifiers make guessing harder, but they aren't a fix. They still leak through links, logs and other responses.</p>
+
+    <h2>Keeping it fixed</h2>
+    <p>An access rule without a test can disappear in the next refactor. Two of the lab's tests cover it, and in a real project they belong in the build pipeline:</p>
+<pre tabindex="0"><code>def test_other_customers_accounts_are_refused(self):
+    for account_id in (1002, 1003):
+        with self.subTest(account_id=account_id):
+            self.assertEqual(self.get(f"/accounts/{account_id}")[0], 404)
+
+def test_refusal_does_not_reveal_that_the_account_exists(self):
+    self.assertEqual(self.get("/accounts/1002"), self.get("/accounts/9999"))</code></pre>
+
+    <h2>How to test for it in a real API</h2>
+    <ol>
+      <li>Create two ordinary users, each with their own records.</li>
+      <li>Capture the first user's requests and list every identifier: in paths, query strings, bodies and headers.</li>
+      <li>Replay each request with the second user's token.</li>
+      <li>Repeat for every method. Reading may be protected while updating or deleting is not.</li>
+      <li>Report the exact request and response, so the developer can reproduce it in a minute.</li>
+    </ol>
+    <p>Only test systems you own or have written permission to test.</p>
+
+    <h2>Run it yourself</h2>
+<pre tabindex="0"><code>git clone https://github.com/Barellar/barellar.github.io
+cd barellar.github.io/labs/object-authorization
+python3 server.py            # vulnerable
+python3 server.py --fixed    # ownership enforced
+python3 -m unittest -v       # run the tests</code></pre>
+    <p>It needs Python 3.9 or later. Read the <a href="https://github.com/Barellar/barellar.github.io/tree/main/labs/object-authorization">source code on GitHub</a>, or see <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">OWASP's page on this risk</a>.</p>
+  </article>
+</main>
+<footer class="band"><span>© 2026 Daniel Emenike</span><a href="../">Back to the portfolio</a></footer>
+</body>
+</html>

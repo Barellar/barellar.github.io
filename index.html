@@ -6,19 +6,25 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Daniel Emenike | Application Security Engineer</title>
-  <meta name="description" content="Daniel Emenike is an application security engineer in Lagos, Nigeria, securing web, API and mobile applications in financial services.">
+  <meta name="description" content="Daniel Emenike is an application security engineer in Lagos, Nigeria, working across application security, DevSecOps, cloud native security and AI security.">
   <link rel="canonical" href="https://barellar.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://barellar.github.io/">
   <meta property="og:title" content="Daniel Emenike | Application Security Engineer">
-  <meta property="og:description" content="Web, API and mobile security testing, secure SDLC and DevSecOps in financial services.">
+  <meta property="og:description" content="Application security, DevSecOps, cloud native security and AI security.">
+  <meta property="og:image" content="https://barellar.github.io/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daniel Emenike, application security engineer">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1537c8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="script.js?v=4" defer></script>
+  <script src="demo.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +33,7 @@
   <a class="name" href="#top">Daniel Emenike</a>
   <button class="menu" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
   <nav id="nav" aria-label="Main">
+    <a href="#writeups">Write-up</a>
     <a href="#experience">Experience</a>
     <a href="#practice">Practice</a>
     <a href="#certifications">Certifications</a>
@@ -38,13 +45,66 @@
 <main id="main">
   <section class="hero band" id="top">
     <div class="intro">
-      <h1>Application security, from first design to production</h1>
-      <div>
-        <p>I'm Daniel Emenike, an application security engineer in Lagos. I test web, API and mobile applications for banks, and work with engineering teams to fix what I find and build security into how they ship.</p>
-        <p class="actions"><a class="button" href="#contact">Get in touch</a><a class="button quiet" href="#experience">See my experience</a></p>
+      <h1>I secure applications, pipelines, cloud and AI</h1>
+      <div class="me">
+        <img src="daniel-emenike.jpg" alt="" width="96" height="96">
+        <p>I'm Daniel Emenike, an application security engineer in Lagos. I find the weaknesses in banking software, then work with engineers to fix them and build security into every release.</p>
       </div>
+      <ul class="areas">
+        <li><strong>Application security</strong>Web, API and mobile penetration testing</li>
+        <li><strong>DevSecOps</strong>SAST, SCA and security gates in CI/CD</li>
+        <li><strong>Cloud native security</strong>Containers, Kubernetes and WAF</li>
+        <li><strong>AI security</strong>Researching prompt injection and agent permissions</li>
+      </ul>
+      <p class="actions"><a class="button" href="#contact">Get in touch</a><a class="button quiet" href="writeups/object-authorization.html">Read how the flaw works</a></p>
     </div>
 
+    <section class="demo" data-state="leak" aria-labelledby="demo-title">
+      <h2 id="demo-title">Can Amara open someone else's account?</h2>
+      <p>She's signed in. Change the account number and see what the server does.</p>
+      <fieldset>
+        <legend>Ask for account</legend>
+        <label><input type="radio" name="account" value="1001">1001 (hers)</label>
+        <label><input type="radio" name="account" value="1002" checked>1002</label>
+        <label><input type="radio" name="account" value="1003">1003</label>
+      </fieldset>
+      <fieldset>
+        <legend>The server</legend>
+        <label><input type="radio" name="server" value="vulnerable" checked>Trusts the request</label>
+        <label><input type="radio" name="server" value="fixed">Checks ownership</label>
+      </fieldset>
+      <p class="request"><code>GET <span data-path>/accounts/1002</span></code><code data-status>200 OK</code></p>
+      <div class="result" aria-live="polite">
+        <p class="owner" data-owner>Tunde's account</p>
+        <p class="balance" data-balance>₦2,340,000</p>
+        <p data-verdict>Data leak. Amara is signed in, but the server never checked that account 1002 is hers.</p>
+      </div>
+      <p class="note">Simulated in your browser with made-up customers.</p>
+    </section>
+  </section>
+
+  <section class="proof band" aria-label="Highlights">
+    <p><strong>CEH Master</strong>EC-Council, 2026</p>
+    <p><strong>eMAPT</strong>INE mobile penetration tester, 2026</p>
+    <p><strong>Hackathon winner</strong>First Bank Nigeria, 2024</p>
+    <p><strong>First Class, top 1%</strong>B.Eng. Electrical and Electronics, 2021</p>
+  </section>
+
+  <section class="feature band split" id="writeups">
+    <div>
+      <h2>Write-up: signed in is not the same as allowed</h2>
+      <p>How broken object level authorization works, shown on a small API you can run yourself: the flaw, the request that exposes it, the fix, and the tests that stop it coming back.</p>
+      <p class="actions"><a class="button solid" href="writeups/object-authorization.html">Read the write-up</a></p>
+    </div>
+    <pre tabindex="0" aria-label="The fix, in Python"><code>def find_account(account_id, user):
+    account = ACCOUNTS.get(account_id)
+<del>-   return account</del>
+<ins>+   if account is None or account["owner"] != user:</ins>
+<ins>+       return None</ins>
+<ins>+   return account</ins></code></pre>
+  </section>
+
+  <section class="lifecycle band">
     <div class="route">
       <h2>Where I work in the software lifecycle</h2>
       <svg viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H230L280 84H600"/></svg>
@@ -206,9 +266,11 @@
   </section>
 
   <section class="band contact split" id="contact">
-    <h2>Working on application security or DevSecOps? Let's talk.</h2>
+    <img src="daniel-emenike.jpg" alt="Daniel Emenike in a black suit and tie" width="512" height="512" loading="lazy">
     <div>
+      <h2>Working on application security or DevSecOps? Let's talk.</h2>
       <a class="big" href="mailto:emenikedanielogechukwu@gmail.com">emenikedaniel<wbr>ogechukwu<wbr>@gmail.com</a>
+      <a class="big" href="https://www.linkedin.com/in/daniel-emenike" rel="me noopener">linkedin.com/in/<wbr>daniel-emenike</a>
       <a class="big" href="https://github.com/Barellar" rel="me noopener">github.com/Barellar</a>
       <p>Lagos, Nigeria</p>
     </div>
