@@ -9,9 +9,11 @@ Plain HTML, CSS and JavaScript with no build step.
 - `script.js`: mobile menu
 - `favicon.svg`: tab icon
 - `demo.js`: the interactive request demo on the home page
-- `daniel-emenike.jpg`: profile photo
+- `daniel-emenike.jpg`, `portrait.png`: profile photo and its cut-out for the introduction
 - `preview.png`: image shown when the link is shared
 - `writeups/`: write-ups
+- `.github/workflows/security.yml`: security checks that run on every change
+- `security/`: the site policy checker and its tests
 - `labs/object-authorization/`: the runnable API behind the first write-up (`python3 -m unittest -v`)
 
 ## Preview locally

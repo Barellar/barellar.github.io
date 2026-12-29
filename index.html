@@ -6,12 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Daniel Emenike | Application Security Engineer</title>
-  <meta name="description" content="Daniel Emenike is an application security engineer in Lagos, Nigeria, working across application security, DevSecOps, cloud native security and AI security.">
+  <meta name="description" content="Daniel Emenike, application security engineer in Lagos. Over 500 applications and 10,000 API endpoints tested, and over 500 pipelines reviewed.">
   <link rel="canonical" href="https://barellar.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://barellar.github.io/">
   <meta property="og:title" content="Daniel Emenike | Application Security Engineer">
-  <meta property="og:description" content="Application security, DevSecOps, cloud native security and AI security.">
+  <meta property="og:description" content="Security at every stage of the application life cycle. 500+ applications tested, 500+ pipelines reviewed.">
   <meta property="og:image" content="https://barellar.github.io/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="script.js?v=4" defer></script>
-  <script src="demo.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="script.js?v=7" defer></script>
+  <script src="demo.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,9 +33,9 @@
   <a class="name" href="#top">Daniel Emenike</a>
   <button class="menu" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="#writeups">Write-up</a>
+    <a href="#work">Work</a>
     <a href="#experience">Experience</a>
-    <a href="#practice">Practice</a>
+    <a href="#practice">Testing</a>
     <a href="#certifications">Certifications</a>
     <a href="#research">Research</a>
     <a href="#contact">Contact</a>
@@ -45,22 +45,51 @@
 <main id="main">
   <section class="hero band" id="top">
     <div class="intro">
-      <h1>I secure applications, pipelines, cloud and AI</h1>
-      <div class="me">
-        <img src="daniel-emenike.jpg" alt="" width="96" height="96">
-        <p>I'm Daniel Emenike, an application security engineer in Lagos. I find the weaknesses in banking software, then work with engineers to fix them and build security into every release.</p>
-      </div>
-      <ul class="areas">
-        <li><strong>Application security</strong>Web, API and mobile penetration testing</li>
-        <li><strong>DevSecOps</strong>SAST, SCA and security gates in CI/CD</li>
-        <li><strong>Cloud native security</strong>Containers, Kubernetes and WAF</li>
-        <li><strong>AI security</strong>Researching prompt injection and agent permissions</li>
+      <p class="who"><strong>Application security engineer</strong>DevSecOps and cloud security, Lagos</p>
+      <h1>Security at every stage of the application life cycle</h1>
+      <p class="lead">I'm Daniel. I test applications like an attacker, build DevSecOps controls into the pipeline, and protect the cloud they run on.</p>
+      <ul class="stats">
+        <li><strong>500+</strong>applications tested</li>
+        <li><strong>10,000+</strong>API endpoints tested</li>
+        <li><strong>500+</strong>pipelines reviewed</li>
       </ul>
-      <p class="actions"><a class="button" href="#contact">Get in touch</a><a class="button quiet" href="writeups/object-authorization.html">Read how the flaw works</a></p>
+      <p class="actions"><a class="button" href="#contact">Get in touch</a><a class="button quiet" href="#experience">See my experience</a></p>
     </div>
+    <div class="portrait">
+      <svg viewBox="0 0 520 480" aria-hidden="true"><path d="M20 230H90L230 20H1400"/><circle cx="20" cy="230" r="24"/><circle cx="440" cy="20" r="24"/></svg>
+      <img src="portrait.png?v=2" alt="Daniel Emenike in a black suit and tie" width="512" height="512">
+    </div>
+  </section>
 
+  <section class="cycle band" aria-labelledby="cycle-title">
+    <h2 id="cycle-title">What I do at each stage</h2>
+    <ol>
+      <li class="app"><h3>Plan</h3><strong>Application security</strong><p>Threat modelling and architecture reviews</p></li>
+      <li class="app"><h3>Code</h3><strong>Application security</strong><p>Secure coding guidance and code reviews</p><a href="writeups/object-authorization.html#fix">See a fix</a></li>
+      <li class="ops"><h3>Build</h3><strong>DevSecOps</strong><p>SAST and SCA inside CI/CD pipelines</p><a href="writeups/secure-pipeline.html">See my pipeline</a></li>
+      <li class="app"><h3>Test</h3><strong>Application security</strong><p>Web, API and mobile penetration testing</p><a href="writeups/object-authorization.html#request">See a test</a></li>
+      <li class="ops"><h3>Release</h3><strong>DevSecOps</strong><p>Security gates that stop risky builds</p><a href="writeups/secure-pipeline.html#gate">See a gate</a></li>
+      <li class="cloud"><h3>Run</h3><strong>Cloud security</strong><p>WAF, containers and vulnerability management</p></li>
+    </ol>
+    <p class="ai"><strong>Researching now: AI security.</strong> How prompt injection and agent permissions open new attack paths in the same life cycle. <a href="#research">Read more</a></p>
+  </section>
+
+  <section class="proof band" aria-label="Highlights">
+    <p><strong>CEH Master</strong>EC-Council, 2026</p>
+    <p><strong>eMAPT</strong>INE mobile penetration tester, 2026</p>
+    <p><strong>Hackathon winner</strong>First Bank Nigeria, 2024</p>
+    <p><strong>First Class, top 1%</strong>B.Eng. Electrical and Electronics, 2021</p>
+  </section>
+
+  <section class="feature band split tint" id="work">
+    <div>
+      <h2>Signed in is not the same as allowed</h2>
+      <p>Try it: Amara is a customer with her own account. Ask for somebody else's and see whether the server stops you.</p>
+      <p>Then read how the flaw works, how to fix it, and the tests that keep it fixed. It comes with a small API you can run yourself.</p>
+      <p class="actions"><a class="button solid" href="writeups/object-authorization.html">Read the write-up</a></p>
+    </div>
     <section class="demo" data-state="leak" aria-labelledby="demo-title">
-      <h2 id="demo-title">Can Amara open someone else's account?</h2>
+      <h3 id="demo-title">Can Amara open someone else's account?</h3>
       <p>She's signed in. Change the account number and see what the server does.</p>
       <fieldset>
         <legend>Ask for account</legend>
@@ -83,39 +112,21 @@
     </section>
   </section>
 
-  <section class="proof band" aria-label="Highlights">
-    <p><strong>CEH Master</strong>EC-Council, 2026</p>
-    <p><strong>eMAPT</strong>INE mobile penetration tester, 2026</p>
-    <p><strong>Hackathon winner</strong>First Bank Nigeria, 2024</p>
-    <p><strong>First Class, top 1%</strong>B.Eng. Electrical and Electronics, 2021</p>
-  </section>
-
-  <section class="feature band split" id="writeups">
+  <section class="feature band split">
     <div>
-      <h2>Write-up: signed in is not the same as allowed</h2>
-      <p>How broken object level authorization works, shown on a small API you can run yourself: the flaw, the request that exposes it, the fix, and the tests that stop it coming back.</p>
-      <p class="actions"><a class="button solid" href="writeups/object-authorization.html">Read the write-up</a></p>
+      <h2>This site has its own security pipeline</h2>
+      <p>I don't only write about DevSecOps. Every change to this portfolio goes through automated security checks, and the code and results are public.</p>
+      <p class="actions"><a class="button solid" href="writeups/secure-pipeline.html">See how it works</a><a class="button line" href="https://github.com/Barellar/barellar.github.io/actions">Open the live results</a></p>
     </div>
-    <pre tabindex="0" aria-label="The fix, in Python"><code>def find_account(account_id, user):
-    account = ACCOUNTS.get(account_id)
-<del>-   return account</del>
-<ins>+   if account is None or account["owner"] != user:</ins>
-<ins>+       return None</ins>
-<ins>+   return account</ins></code></pre>
-  </section>
-
-  <section class="lifecycle band">
-    <div class="route">
-      <h2>Where I work in the software lifecycle</h2>
-      <svg viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H230L280 84H600"/></svg>
-      <ol>
-        <li><h3>Plan</h3><p>Threat modelling and architecture reviews</p></li>
-        <li><h3>Code</h3><p>Secure coding guidance and code reviews</p></li>
-        <li><h3>Build</h3><p>SAST and SCA in CI/CD pipelines</p></li>
-        <li><h3>Test</h3><p>Web, API and mobile penetration testing</p></li>
-        <li><h3>Release</h3><p>Security gates on builds</p></li>
-        <li><h3>Run</h3><p>Vulnerability validation, tracking and remediation</p></li>
-      </ol>
+    <div class="pipe">
+      <p>A change is pushed</p>
+      <ul>
+        <li><strong>Code analysis</strong>Finds risky code with CodeQL</li>
+        <li><strong>Secret scan</strong>Searches the full history for leaked keys</li>
+        <li><strong>Access tests</strong>Proves the authorization fix still holds</li>
+        <li><strong>Site policy</strong>Rejects inline scripts and weak browser rules</li>
+      </ul>
+      <p class="gate">Security gate: one failure fails the change</p>
     </div>
   </section>
 
@@ -163,39 +174,16 @@
   </section>
 
   <section class="band tint" id="practice">
-    <h2>How I approach the work</h2>
+    <h2>What I look for when I test</h2>
     <div class="three">
-      <article>
-        <h3>API authorization</h3>
-        <p>An API can work perfectly and still hand one customer another customer's records. I test whether the server enforces access on every object and operation.</p>
-        <ol>
-          <li>Map endpoints and trust boundaries</li>
-          <li>Compare authorized and unauthorized requests</li>
-          <li>Tamper with object identifiers</li>
-          <li>Confirm server-side enforcement</li>
-        </ol>
-      </article>
-      <article>
-        <h3>Mobile applications</h3>
-        <p>Mobile apps can leak data through insecure storage, weak transport controls and misplaced trust in the client. I combine static review with runtime analysis.</p>
-        <ol>
-          <li>Unpack the app and review its code</li>
-          <li>Instrument it at runtime</li>
-          <li>Intercept and inspect traffic</li>
-          <li>Report validated findings with evidence</li>
-        </ol>
-      </article>
-      <article>
-        <h3>Secure delivery pipelines</h3>
-        <p>Security checks help most when they run inside normal development, give developers useful feedback and stop high-risk builds from moving on.</p>
-        <ol>
-          <li>Scan source code, dependencies and secrets</li>
-          <li>Scan container images and generate an SBOM</li>
-          <li>Apply a policy gate</li>
-          <li>Publish evidence with the build</li>
-        </ol>
-      </article>
+      <article><h3>Can someone sign in as another customer?</h3><p>I test login, one-time codes, password resets, and how sessions and tokens are issued and ended.</p></article>
+      <article><h3>Can one customer reach another's data?</h3><p>I replay requests between users and roles to see whether the server checks every record and every action.</p></article>
+      <article><h3>Can the business rules be bent?</h3><p>I skip steps, repeat requests and change amounts to find what the normal journey never shows.</p></article>
+      <article><h3>Is sensitive data really protected?</h3><p>I check encryption, key handling, storage and traffic for data that leaks or can be recovered.</p></article>
+      <article><h3>What does the mobile app give away?</h3><p>I take Android and iOS apps apart, then hook them while they run to test what they trust.</p></article>
+      <article><h3>Is it set up safely?</h3><p>I review configuration, third-party components and build pipelines for gaps that good code can't fix.</p></article>
     </div>
+    <p class="after"><strong>Then I see it through.</strong> I confirm each finding is real, rank it by risk, show the developers how to fix it, and track it until it's closed.</p>
 
     <h2 class="sub">Toolkit</h2>
     <dl class="tools">

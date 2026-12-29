@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=4">
-  <script src="../script.js?v=4" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <script src="../script.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,9 +28,9 @@
   <a class="name" href="../">Daniel Emenike</a>
   <button class="menu" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="../#writeups">Write-up</a>
+    <a href="../#work">Work</a>
     <a href="../#experience">Experience</a>
-    <a href="../#practice">Practice</a>
+    <a href="../#practice">Testing</a>
     <a href="../#certifications">Certifications</a>
     <a href="../#research">Research</a>
     <a href="../#contact">Contact</a>
@@ -48,7 +48,7 @@
     <p>The lab is a small accounts API I can attack safely. It runs on localhost, uses only Python's standard library, and all its customers are made up. Amara owns account 1001. Tunde owns account 1002.</p>
     <p>A customer signs in, gets a token, and asks for an account by its number.</p>
 
-    <h2>The request that exposes it</h2>
+    <h2 id="request">The request that exposes it</h2>
     <p>I send Amara's token, but change the account number from 1001 to 1002:</p>
 <pre tabindex="0"><code>curl -i -H 'Authorization: Bearer amara-token' \
   http://127.0.0.1:8000/accounts/1002
@@ -66,7 +66,7 @@ Content-Type: application/json
     <p>The API does check the token, so a request without one is refused. That answers "who is this?" It never asks "is this theirs?"</p>
     <p>The flaw is easy to miss because every normal test passes. The app only ever shows customers their own account numbers, so nobody sees the problem until someone edits the request.</p>
 
-    <h2>The fix</h2>
+    <h2 id="fix">The fix</h2>
 <pre tabindex="0"><code>def find_account_fixed(account_id, user):
     account = ACCOUNTS.get(account_id)
     if account is None or account["owner"] != user:
@@ -85,7 +85,7 @@ Content-Type: application/json
     <p>Random identifiers make guessing harder, but they aren't a fix. They still leak through links, logs and other responses.</p>
 
     <h2>Keeping it fixed</h2>
-    <p>An access rule without a test can disappear in the next refactor. Two of the lab's tests cover it, and in a real project they belong in the build pipeline:</p>
+    <p>An access rule without a test can disappear in the next refactor. These two tests run on every change, as part of <a href="secure-pipeline.html">this site's security pipeline</a>:</p>
 <pre tabindex="0"><code>def test_other_customers_accounts_are_refused(self):
     for account_id in (1002, 1003):
         with self.subTest(account_id=account_id):

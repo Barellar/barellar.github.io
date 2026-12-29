@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>The security pipeline behind this site | Daniel Emenike</title>
+  <meta name="description" content="How this portfolio checks every change: code analysis, secret scanning, access-control tests, a site policy and one security gate.">
+  <link rel="canonical" href="https://barellar.github.io/writeups/secure-pipeline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://barellar.github.io/writeups/secure-pipeline.html">
+  <meta property="og:title" content="The security pipeline behind this site">
+  <meta property="og:description" content="Every change to this portfolio is checked. Here is how.">
+  <meta property="og:image" content="https://barellar.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1537c8">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <script src="../script.js?v=7" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar band">
+  <a class="name" href="../">Daniel Emenike</a>
+  <button class="menu" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="../#work">Work</a>
+    <a href="../#experience">Experience</a>
+    <a href="../#practice">Testing</a>
+    <a href="../#certifications">Certifications</a>
+    <a href="../#research">Research</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="article-head band">
+    <h1>The security pipeline behind this site</h1>
+    <p>A portfolio is a small target, but it carries my name. So every change to it goes through the kind of checks I'd expect on a bigger system.</p>
+  </div>
+
+  <article class="article">
+    <h2>What could go wrong</h2>
+    <p>This is a static site with no login and no database. I started with what could still hurt a visitor or me:</p>
+    <ul>
+      <li><strong>A script that shouldn't be there</strong>, added by mistake or through a hijacked third-party file.</li>
+      <li><strong>A secret committed to a public repository</strong>, where deleting it later doesn't help.</li>
+      <li><strong>A fix that quietly disappears</strong> in a later edit.</li>
+      <li><strong>The pipeline itself</strong>, because it runs other people's code with access to mine.</li>
+    </ul>
+
+    <h2>The checks</h2>
+    <ul>
+      <li><strong>Code analysis.</strong> CodeQL reads the Python, the JavaScript and the pipeline definition. Findings appear as alerts on GitHub.</li>
+      <li><strong>Secret scan.</strong> Gitleaks searches the full Git history, not only the latest version.</li>
+      <li><strong>Access-control tests.</strong> They prove the fix from <a href="object-authorization.html">my authorization write-up</a> still works.</li>
+      <li><strong>Site policy.</strong> A small checker rejects inline scripts, scripts from other sites, weak browser rules and broken links.</li>
+    </ul>
+    <p>There is no dependency scan, because the site and the lab have no packages to scan. If I add one, that check comes with it.</p>
+
+    <h2>Testing the checker</h2>
+    <p>A check that never fails proves nothing. I sabotaged a copy of the home page by loosening its script rule and adding an <code>onerror</code> handler to an image:</p>
+<pre tabindex="0"><code>python3 security/check_site.py sabotaged-copy
+
+index.html: policy must only allow this site's own scripts
+index.html: policy contains an unsafe- exception
+index.html:60: inline event handler: onerror</code></pre>
+    <p>It caught all three problems and exited with an error, which fails the pipeline.</p>
+
+    <h2 id="gate">The gate</h2>
+    <p>The last job waits for every check. It fails if any of them failed, was cancelled or was skipped:</p>
+<pre tabindex="0"><code>gate:
+  name: Security gate
+  if: always()
+  needs: [tests, secrets, code]
+  steps:
+    - name: Every check must have passed
+      env:
+        RESULTS: ${{ join(needs.*.result, ' ') }}
+      run: |
+        for result in $RESULTS; do
+          [ "$result" = success ] || exit 1
+        done</code></pre>
+    <p>Without <code>if: always()</code>, a failed check would leave the gate skipped, and GitHub counts a skipped job as passing.</p>
+
+    <h2>Protecting the pipeline</h2>
+    <ul>
+      <li><strong>No access by default.</strong> The workflow starts with no permissions, and each job asks only for what it needs.</li>
+      <li><strong>Pinned tools.</strong> Every action and image is fixed to an exact hash. A version tag can be moved to different code; a hash can't.</li>
+      <li><strong>No leftover credentials.</strong> The checkout step doesn't keep its token for later steps.</li>
+      <li><strong>Exceptions are written down.</strong> The lab's made-up tokens look like secrets, so one narrow rule in the repository allows exactly those and says why.</li>
+    </ul>
+
+    <h2>What it doesn't do</h2>
+    <p>These checks look for known patterns. They can't tell whether a business rule makes sense or whether one customer should see another's record. That still takes a person who tries to break it.</p>
+
+    <h2>Look for yourself</h2>
+    <p>Read <a href="https://github.com/Barellar/barellar.github.io/blob/main/.github/workflows/security.yml">the pipeline</a> and <a href="https://github.com/Barellar/barellar.github.io/blob/main/security/check_site.py">the checker</a>, or open <a href="https://github.com/Barellar/barellar.github.io/actions">the latest results</a>.</p>
+  </article>
+</main>
+<footer class="band"><span>© 2026 Daniel Emenike</span><a href="../">Back to the portfolio</a></footer>
+</body>
+</html>

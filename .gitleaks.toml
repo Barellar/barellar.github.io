@@ -1,0 +1,8 @@
+title = "Portfolio secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up tokens for the localhost lab in labs/object-authorization"
+regexes = ['''^(amara|tunde)-token$''']
