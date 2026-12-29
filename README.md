@@ -1,21 +1,18 @@
-# Barella — Application Security / DevSecOps Portfolio
+# barellar.github.io
 
-A responsive static portfolio inspired by the structure and technical case-study presentation of the supplied reference site. Built with plain HTML, CSS and JavaScript; no build process is required.
+Personal site of Daniel Emenike, application security engineer: <https://barellar.github.io>
 
-## Before publishing
-- Replace `YOUR_EMAIL@example.com` with your professional email.
-- Replace `YOUR_LINKEDIN` with your LinkedIn profile slug.
-- Review the experience dates and wording for accuracy.
-- Replace GitHub profile links with direct repository links as projects become public.
-- Add only verified project outcomes and metrics. The diagrams are explicitly illustrative.
+Plain HTML, CSS and JavaScript with no build step.
 
-## Publish with GitHub Pages
-1. Create a repository named `barella.github.io` under your GitHub account.
-2. Upload `index.html`, `styles.css`, `script.js` and this README to the repository root.
-3. Open repository **Settings → Pages** and select deployment from the `main` branch and `/ (root)`.
-4. Visit `https://barella.github.io` after GitHub Pages finishes publishing.
+- `index.html`: content
+- `styles.css`: layout, light and dark colours, responsive rules
+- `script.js`: mobile menu
+- `favicon.svg`: tab icon
 
-## Files
-- `index.html` — portfolio content
-- `styles.css` — layout and responsive styling
-- `script.js` — mobile navigation and reveal animations
+## Preview locally
+
+```bash
+python3 -m http.server 8080
+```
+
+GitHub Pages publishes the `main` branch. The page sets a Content-Security-Policy that blocks inline scripts and styles, so keep both in their own files.

@@ -1,19 +1,22 @@
-const menuButton = document.querySelector('.menu-button');
-const nav = document.querySelector('.nav');
-menuButton?.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
+// Mobile navigation. Without JavaScript the links simply stay visible.
+document.documentElement.classList.add('js');
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#nav');
+
+function setOpen(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? 'Close' : 'Menu';
+}
+
+menu.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setOpen(false);
 });
-document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuButton?.setAttribute('aria-expanded', 'false');
-}));
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setOpen(false);
+    menu.focus();
+  }
+});

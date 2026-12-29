@@ -3,163 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Barella — Application Security Engineer building secure software delivery and resilient applications.">
-  <meta name="theme-color" content="#080b10">
-  <title>Barella | Application Security & DevSecOps</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Daniel Emenike | Application Security Engineer</title>
+  <meta name="description" content="Daniel Emenike is an application security engineer in Lagos, Nigeria, securing web, API and mobile applications in financial services.">
+  <link rel="canonical" href="https://barellar.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://barellar.github.io/">
+  <meta property="og:title" content="Daniel Emenike | Application Security Engineer">
+  <meta property="og:description" content="Web, API and mobile security testing, secure SDLC and DevSecOps in financial services.">
+  <meta name="theme-color" content="#1537c8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<header class="topbar">
-  <a class="wordmark" href="#home">BARELLA<span>.</span></a>
-  <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav">
-    <a href="#architecture">Architecture</a><a href="#arsenal">Arsenal</a><a href="#experience">Experience</a>
-    <a href="#projects">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar band">
+  <a class="name" href="#top">Daniel Emenike</a>
+  <button class="menu" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#experience">Experience</a>
+    <a href="#practice">Practice</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<main id="home">
-  <section class="hero wrap">
-    <div class="hero-main reveal">
-      <div class="eyebrow"><i></i> APPLICATION SECURITY ENGINEER</div>
-      <h1>Engineering security<br>into the <span>software lifecycle.</span></h1>
-      <p class="intro">I help teams build and ship safer applications through practical security engineering — from adversarial testing of web, API and mobile applications to integrating security controls into CI/CD workflows.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#architecture">Explore my work <b>↗</b></a>
-        <a class="button secondary" href="#contact">Get in touch</a>
+<main id="main">
+  <section class="hero band" id="top">
+    <div class="intro">
+      <h1>Application security, from first design to production</h1>
+      <div>
+        <p>I'm Daniel Emenike, an application security engineer in Lagos. I test web, API and mobile applications for banks, and work with engineering teams to fix what I find and build security into how they ship.</p>
+        <p class="actions"><a class="button" href="#contact">Get in touch</a><a class="button quiet" href="#experience">See my experience</a></p>
       </div>
-      <div class="hero-tags"><span>APPSEC</span><span>DEVSECOPS</span><span>MOBILE SECURITY</span><span>AI SECURITY</span></div>
     </div>
-    <aside class="hero-console reveal">
-      <div class="console-head"><div><i></i><i></i><i></i></div><span>barella@security-lab ~ zsh</span></div>
-      <div class="console-body">
-        <p><em>$</em> profile --summary</p><h3>Security-minded<br>engineering.</h3>
-        <p class="console-muted">Primary domains</p>
-        <ul><li><b>01</b> Web & API security</li><li><b>02</b> Android application security</li><li><b>03</b> Secure CI/CD pipelines</li><li><b>04</b> Cloud & container security</li><li><b>05</b> LLM & agentic AI security</li></ul>
-        <p class="console-status"><i></i> Learning, building, validating.</p>
-      </div>
-    </aside>
+
+    <div class="route">
+      <h2>Where I work in the software lifecycle</h2>
+      <svg viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12H230L280 84H600"/></svg>
+      <ol>
+        <li><h3>Plan</h3><p>Threat modelling and architecture reviews</p></li>
+        <li><h3>Code</h3><p>Secure coding guidance and code reviews</p></li>
+        <li><h3>Build</h3><p>SAST and SCA in CI/CD pipelines</p></li>
+        <li><h3>Test</h3><p>Web, API and mobile penetration testing</p></li>
+        <li><h3>Release</h3><p>Security gates on builds</p></li>
+        <li><h3>Run</h3><p>Vulnerability validation, tracking and remediation</p></li>
+      </ol>
+    </div>
   </section>
 
-  <section class="metrics wrap reveal">
-    <div><strong>01</strong><span>Security practice<br>builder mindset</span></div>
-    <div><strong>07+</strong><span>Professional<br>certifications</span></div>
-    <div><strong>3</strong><span>Assessment surfaces<br>Web · API · Mobile</span></div>
-    <div><strong>∞</strong><span>Curiosity for<br>continuous learning</span></div>
-  </section>
-
-  <section id="architecture" class="section wrap">
-    <div class="section-title"><div><small>// SYSTEM DESIGN & SECURITY ENGINEERING</small><h2>Architecture &<br>technical case studies</h2></div><p>Practical security work, documented as engineering problems: the context, the approach, the controls and the evidence.</p></div>
-    <article class="case-card reveal">
-      <div class="case-copy">
-        <div class="case-label">01 / SECURE SOFTWARE DELIVERY</div><h3>Building a security-aware CI/CD workflow</h3>
-        <p><b>The challenge.</b> Security checks are most useful when they run as part of the normal development lifecycle, provide actionable feedback, and prevent high-risk artifacts from progressing unchecked.</p>
-        <p><b>The approach.</b> Design a pipeline that combines source scanning, dependency analysis, container image scanning, SBOM generation and policy-based gates. Publish scan evidence alongside build artifacts.</p>
-        <p><b>Engineering focus.</b> Developer feedback, least-privilege pipeline permissions, protected branches, trusted actions and controlled promotion between environments.</p>
-        <div class="chips"><span>GitHub Actions</span><span>Azure DevOps</span><span>SAST</span><span>SCA</span><span>Trivy</span><span>SBOM</span></div>
+  <section class="band" id="experience">
+    <h2>Experience</h2>
+    <article class="job">
+      <div>
+        <h3>Application Security Engineer</h3>
+        <p>First City Monument Bank (FCMB)<br>Information Security Operations, Lagos</p>
+        <p class="date">June 2026 – present</p>
       </div>
-      <div class="diagram">
-        <div class="diagram-caption">REFERENCE PIPELINE / SECURITY CONTROL POINTS</div>
-        <div class="flow"><div class="node">Source<br><small>Git commit</small></div><b>→</b><div class="node">Build<br><small>Unit tests</small></div></div>
-        <div class="down">↓</div>
-        <div class="flow three"><div class="node scan">SAST</div><div class="node scan">SCA</div><div class="node scan">Secrets</div></div>
-        <div class="down">↓</div>
-        <div class="node wide">Container build + Trivy scan<br><small>SBOM · image policy · provenance</small></div>
-        <div class="down">↓</div>
-        <div class="node success">Policy gate → deploy</div>
-        <p class="diagram-note">Illustrative architecture — adapt controls to each application's risk profile.</p>
-      </div>
+      <ul>
+        <li>Support application security strategy, governance policies and procedures across the application lifecycle.</li>
+        <li>Drive security requirements, code reviews and security testing into the SDLC with engineering, QA and control stakeholders.</li>
+        <li>Coordinate application vulnerability management: validating findings, prioritising risk, tracking remediation and working with development teams.</li>
+        <li>Conduct threat modelling, application risk assessments and security audits to identify attack surfaces and recommend countermeasures.</li>
+      </ul>
     </article>
-
-    <article class="case-card reverse reveal">
-      <div class="case-copy">
-        <div class="case-label">02 / MOBILE APPLICATION SECURITY</div><h3>Android assessment & runtime analysis</h3>
-        <p><b>The challenge.</b> Mobile applications can expose sensitive data through insecure local storage, weak transport controls, client-side trust assumptions and unintended runtime behavior.</p>
-        <p><b>The approach.</b> Combine APK reconnaissance and static review with runtime instrumentation, proxy-based traffic inspection and targeted validation of security controls.</p>
-        <p><b>Engineering focus.</b> Reproducible test environments, evidence-led findings, safe handling of test data and actionable remediation guidance.</p>
-        <div class="chips"><span>jadx</span><span>apktool</span><span>Frida</span><span>Burp Suite</span><span>Android</span></div>
+    <article class="job">
+      <div>
+        <h3>Application Security Analyst</h3>
+        <p>First Bank Nigeria<br>Information Security Operations Department, Lagos</p>
+        <p class="date">April 2024 – May 2026</p>
       </div>
-      <div class="diagram mobile-diagram">
-        <div class="diagram-caption">MOBILE TESTING WORKFLOW</div>
-        <div class="node wide">APK acquisition & lab setup</div><div class="down">↓</div>
-        <div class="flow"><div class="node">Static<br><small>Manifest · code</small></div><b>+</b><div class="node">Dynamic<br><small>Runtime · hooks</small></div></div>
-        <div class="down">↓</div><div class="node wide">Traffic & behavior analysis</div><div class="down">↓</div>
-        <div class="node success">Validated findings + evidence</div>
-      </div>
+      <ul>
+        <li>Assessed enterprise web, API and mobile applications across authentication, authorization, business logic, cryptography and configuration.</li>
+        <li>Performed web and API penetration tests with Burp Suite, Postman and SoapUI, validating vulnerabilities and guiding remediation.</li>
+        <li>Assessed Android and iOS applications using Frida, JADX, APKTool, Objection, ADB and HTTP Toolkit.</li>
+        <li>Integrated and maintained Checkmarx SAST/SCA in Azure DevOps CI/CD pipelines, supporting secure build gates.</li>
+        <li>Took part in security architecture reviews, threat modelling and secure coding guidance.</li>
+      </ul>
     </article>
-
-    <article class="case-card reveal">
-      <div class="case-copy">
-        <div class="case-label">03 / API SECURITY</div><h3>Beyond the endpoint: authorization testing</h3>
-        <p><b>The challenge.</b> An API can appear functional while exposing sensitive records through weak object-level authorization, excessive data exposure, unsafe parameter handling or missing abuse controls.</p>
-        <p><b>The approach.</b> Map endpoints and trust boundaries, compare authorized and unauthorized request contexts, tamper with object identifiers and validate server-side enforcement.</p>
-        <p><b>Engineering focus.</b> Testable authorization rules, server-side input validation, response minimization, rate limiting and useful audit telemetry.</p>
-        <div class="chips"><span>OWASP API Top 10</span><span>Burp Suite</span><span>HTTP</span><span>Access control</span></div>
+    <article class="job">
+      <div>
+        <h3>Technology Academy Trainee</h3>
+        <p>FirstBank FirstAcademy, Lagos</p>
+        <p class="date">November 2023 – February 2024</p>
       </div>
-      <div class="diagram">
-        <div class="diagram-caption">AUTHORIZATION VALIDATION MODEL</div>
-        <div class="flow"><div class="node">Client A<br><small>Token A</small></div><b>→</b><div class="node">API</div></div>
-        <div class="down">↓</div><div class="node wide">Server-side policy check</div><div class="down">↓</div>
-        <div class="flow"><div class="node success">Allowed<br><small>Own resource</small></div><div class="node danger">Denied<br><small>Other user's data</small></div></div>
-        <p class="diagram-note">Expected behavior: authorization is enforced for every object and operation.</p>
-      </div>
+      <ul>
+        <li>Completed a multi-phase programme covering operating systems, networks, databases, programming, cloud computing and banking technology.</li>
+        <li>Trained in web application penetration testing (PenTest+ curriculum), incident response, digital forensics and information security management.</li>
+        <li>Progressed into FirstBank's Information Security Operations Department.</li>
+      </ul>
     </article>
   </section>
 
-  <section id="arsenal" class="section shaded">
-    <div class="wrap">
-      <div class="section-title"><div><small>// TECHNICAL CAPABILITIES</small><h2>Technical arsenal</h2></div><p>A practical toolkit across offensive testing, secure engineering, automation and cloud-native security.</p></div>
-      <div class="arsenal-grid">
-        <article class="arsenal-card reveal"><span>01 / OFFENSIVE SECURITY</span><h3>Application testing</h3><ul><li>Burp Suite · OWASP ZAP</li><li>Web & API penetration testing</li><li>Android security testing</li><li>Frida · Objection · jadx · apktool</li><li>OWASP Top 10 & API Top 10</li></ul></article>
-        <article class="arsenal-card reveal"><span>02 / SECURE DELIVERY</span><h3>DevSecOps</h3><ul><li>SAST · SCA · DAST</li><li>Snyk · Checkmarx · Invicti</li><li>GitHub Actions · Azure DevOps</li><li>SBOM & dependency governance</li><li>Branch protection & security gates</li></ul></article>
-        <article class="arsenal-card reveal"><span>03 / CLOUD-NATIVE</span><h3>Cloud & containers</h3><ul><li>AWS security fundamentals</li><li>Docker image security</li><li>Trivy & image vulnerability review</li><li>WAF · CloudFront · Shield</li><li>Kubernetes fundamentals · KCNA</li></ul></article>
-        <article class="arsenal-card reveal"><span>04 / EMERGING TECHNOLOGY</span><h3>AI security</h3><ul><li>LLM & RAG application security</li><li>Prompt injection assessment</li><li>Agent tool-use and permissions</li><li>Data leakage & trust boundaries</li><li>AI-assisted security workflows</li></ul></article>
+  <section class="band tint" id="practice">
+    <h2>How I approach the work</h2>
+    <div class="three">
+      <article>
+        <h3>API authorization</h3>
+        <p>An API can work perfectly and still hand one customer another customer's records. I test whether the server enforces access on every object and operation.</p>
+        <ol>
+          <li>Map endpoints and trust boundaries</li>
+          <li>Compare authorized and unauthorized requests</li>
+          <li>Tamper with object identifiers</li>
+          <li>Confirm server-side enforcement</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Mobile applications</h3>
+        <p>Mobile apps can leak data through insecure storage, weak transport controls and misplaced trust in the client. I combine static review with runtime analysis.</p>
+        <ol>
+          <li>Unpack the app and review its code</li>
+          <li>Instrument it at runtime</li>
+          <li>Intercept and inspect traffic</li>
+          <li>Report validated findings with evidence</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Secure delivery pipelines</h3>
+        <p>Security checks help most when they run inside normal development, give developers useful feedback and stop high-risk builds from moving on.</p>
+        <ol>
+          <li>Scan source code, dependencies and secrets</li>
+          <li>Scan container images and generate an SBOM</li>
+          <li>Apply a policy gate</li>
+          <li>Publish evidence with the build</li>
+        </ol>
+      </article>
+    </div>
+
+    <h2 class="sub">Toolkit</h2>
+    <dl class="tools">
+      <div><dt>Web and API testing</dt><dd>Burp Suite, OWASP ZAP, Postman, SoapUI, OWASP Top 10, OWASP API Security Top 10</dd></div>
+      <div><dt>Mobile testing</dt><dd>Frida, Objection, JADX, APKTool, ADB, HTTP Toolkit</dd></div>
+      <div><dt>Secure delivery</dt><dd>Checkmarx, Snyk, Invicti, Azure DevOps, GitHub Actions, SBOM</dd></div>
+      <div><dt>Cloud and containers</dt><dd>AWS, WAF, CloudFront, Shield, Docker, Trivy, Kubernetes fundamentals</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" id="certifications">
+    <h2>Certifications</h2>
+    <div class="years">
+      <div>
+        <h3>2026</h3>
+        <ul>
+          <li>Mobile Application Penetration Tester (eMAPT) <span>INE Security, May</span></li>
+          <li>Kubernetes and Cloud Native Associate (KCNA) <span>April</span></li>
+          <li>CEH Master <span>January</span></li>
+          <li>CEH Practical <span>January</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>2025</h3>
+        <ul>
+          <li>Certified API Security Analyst (CASA) <span>December</span></li>
+          <li>APIsec Certified Practitioner (ACP) <span>August</span></li>
+          <li>Certified Ethical Hacker (CEH) <span>April</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>2024</h3>
+        <ul>
+          <li>Certified AppSec Practitioner (CAP) <span>December</span></li>
+          <li>Certified Network Security Practitioner (CNSP) <span>December</span></li>
+          <li>CompTIA Security+ <span>July</span></li>
+          <li>ISC2 Certified in Cybersecurity (CC) <span>April</span></li>
+        </ul>
       </div>
     </div>
-  </section>
+    <p class="next"><strong>Next:</strong> Certified DevSecOps Professional (CDP) and AWS Solutions Architect Associate.</p>
 
-  <section id="experience" class="section wrap">
-    <div class="section-title"><div><small>// CAREER TIMELINE</small><h2>Professional<br>experience</h2></div><p>Experience across financial services security, with a focus on application assurance and improving how teams build and release software.</p></div>
-    <div class="timeline">
-      <article class="job reveal"><div class="job-date">2026 — PRESENT</div><div><h3>Application Security Engineer</h3><h4>FCMB · Information Security Engineering</h4><ul><li>Perform and coordinate security assessments across web, API and mobile application surfaces.</li><li>Review SAST, SCA and DAST results; validate findings and support risk-based remediation decisions.</li><li>Contribute to secure SDLC and DevSecOps improvements across engineering workflows.</li><li>Collaborate with development, QA and control stakeholders to improve application security outcomes.</li></ul></div></article>
-      <article class="job reveal"><div class="job-date">PREVIOUS</div><div><h3>Cybersecurity / IAM & Security Engineering</h3><h4>FirstBank · Information Security</h4><ul><li>Built enterprise security experience across identity and access management and security engineering.</li><li>Developed a foundation in financial-sector security controls, risk and operational processes.</li></ul></div></article>
+    <div class="three facts">
+      <article>
+        <h3>Education</h3>
+        <p><strong>B.Eng. Electrical and Electronics Engineering, First Class Honours</strong></p>
+        <p>Michael Okpara University of Agriculture, Umudike, 2021. CGPA 4.56/5.00, top 1%.</p>
+      </article>
+      <article>
+        <h3>Award</h3>
+        <p><strong>Winner, 2024 National Cyber Security Awareness Month Hackathon Challenge</strong></p>
+        <p>First Bank Nigeria and Subsidiaries, October 2024.</p>
+      </article>
+      <article>
+        <h3>Membership</h3>
+        <p><strong>OWASP Foundation, Individual Member</strong></p>
+        <p>Regional membership, February 2026 – February 2027.</p>
+      </article>
     </div>
   </section>
 
-  <section id="projects" class="section shaded">
-    <div class="wrap">
-      <div class="section-title"><div><small>// BUILDING IN PUBLIC</small><h2>Projects & labs</h2></div><p>Selected portfolio work and practical learning tracks. Public repository links can be added as each project is published.</p></div>
-      <div class="project-grid">
-        <article class="project reveal"><div class="project-meta"><span>LAB / MOBILE</span><span>01</span></div><h3>Android Application Security Lab</h3><p>A repeatable Android research environment for static analysis, network interception, dynamic instrumentation and runtime control validation.</p><div class="chips"><span>Android</span><span>Frida</span><span>Burp</span></div><a href="https://github.com/barella" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-        <article class="project reveal"><div class="project-meta"><span>LAB / DEVSECOPS</span><span>02</span></div><h3>Secure CI/CD Pipeline</h3><p>A reference pipeline integrating code and dependency scanning, container image checks, SBOM generation and risk-based release gates.</p><div class="chips"><span>GitHub Actions</span><span>Trivy</span><span>SBOM</span></div><a href="https://github.com/barella" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-        <article class="project reveal"><div class="project-meta"><span>RESEARCH / AI</span><span>03</span></div><h3>Agentic AI Security Testing</h3><p>Exploring prompt injection, unsafe tool invocation, excessive agency, privilege boundaries and data exposure in LLM-powered systems.</p><div class="chips"><span>LLM</span><span>RAG</span><span>Agent security</span></div><a href="https://github.com/barella" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-        <article class="project reveal"><div class="project-meta"><span>LAB / APPSEC</span><span>04</span></div><h3>Web & API Security Notes</h3><p>Reproducible labs and write-ups covering access control, authentication, business logic, injection and API security testing.</p><div class="chips"><span>OWASP</span><span>Burp Suite</span><span>Python</span></div><a href="https://github.com/barella" target="_blank" rel="noopener">GitHub profile ↗</a></article>
-      </div>
+  <section class="band tint split" id="research">
+    <h2>Research interest: securing AI in software engineering</h2>
+    <div>
+      <p>I'm interested in the security of LLM-based and agentic systems used in software development and CI/CD.</p>
+      <p>In particular, I'm looking at how prompt injection, tool permissions, untrusted repository content and sensitive context can combine to create new attack paths.</p>
     </div>
   </section>
 
-  <section id="research" class="section wrap">
-    <div class="research-panel reveal">
-      <div><small>// RESEARCH DIRECTION</small><h2>Securing AI-enabled<br>software engineering.</h2></div>
-      <div><p>My developing research interest is the security of LLM-based and agentic systems embedded in software development and CI/CD environments. I am particularly interested in how prompt injection, tool permissions, untrusted repository content and sensitive context can combine to create new attack paths.</p><div class="research-tags"><span>Prompt injection</span><span>Agent privileges</span><span>Tool-use security</span><span>Data exfiltration</span><span>Software supply chain</span></div></div>
-    </div>
-  </section>
-
-  <section class="section wrap credentials">
-    <div class="section-title"><div><small>// PROFESSIONAL DEVELOPMENT</small><h2>Certifications</h2></div><p>Credentials supporting a broad foundation in application, infrastructure and cloud-native security.</p></div>
-    <div class="cert-list reveal"><span>CEH Master</span><span>CompTIA Security+</span><span>eMAPT</span><span>KCNA</span><span>CNSP</span><span>CAPS</span><span>APIsec CASA · 93/100</span></div>
-  </section>
-
-  <section id="contact" class="contact-section">
-    <div class="wrap contact-inner">
-      <div><small>// CONTACT</small><h2>Let's make<br>software safer.</h2><p>Interested in application security, DevSecOps, product security, AI security or engineering collaboration? Let's connect.</p></div>
-      <div class="contact-actions"><a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com ↗</a><a href="https://www.linkedin.com/in/YOUR_LINKEDIN/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/barella" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <section class="band contact split" id="contact">
+    <h2>Working on application security or DevSecOps? Let's talk.</h2>
+    <div>
+      <a class="big" href="mailto:emenikedanielogechukwu@gmail.com">emenikedaniel<wbr>ogechukwu<wbr>@gmail.com</a>
+      <a class="big" href="https://github.com/Barellar" rel="me noopener">github.com/Barellar</a>
+      <p>Lagos, Nigeria</p>
     </div>
   </section>
 </main>
-<footer class="wrap"><span>BARELLA<span class="lime">.</span> © 2026</span><span>Application Security · DevSecOps · AI Security</span><a href="#home">Back to top ↑</a></footer>
-<script src="script.js"></script>
-</body></html>
+
+<footer class="band"><span>© 2026 Daniel Emenike</span><a href="#top">Back to top</a></footer>
+</body>
+</html>
